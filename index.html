@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Interactive Dijkstra and A* pathfinding visualizer." />
+  <title>PathFinder | Algorithm Visualizer</title>
+</head>
+<body>
+  <div id="app">
+    <header class="navbar">
+      <a class="brand" href="#" aria-label="PathFinder home">
+        <div class="brand-icon">⌁</div>
+        <div>
+          <h1>PATHFINDER</h1>
+          <p>Algorithm Visualization Studio</p>
+        </div>
+      </a>
+      <div class="status"><span class="status-dot"></span> INTERACTIVE MODE</div>
+    </header>
+
+    <main class="workspace">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">PATHFINDING LAB / 01</span>
+          <h2>Explore the shortest path.</h2>
+          <p>Build an obstacle course and watch search algorithms navigate it.</p>
+        </div>
+      </section>
+
+      <section class="toolbar panel">
+        <div class="tool-group">
+          <label for="algorithm">ALGORITHM</label>
+          <select id="algorithm">
+            <option value="dijkstra">Dijkstra's Algorithm</option>
+            <option value="astar">A* Search Algorithm</option>
+          </select>
+        </div>
+        <div class="tool-group">
+          <label>TOOLS</label>
+          <div class="tool-buttons">
+            <button class="tool-btn active" data-tool="wall">Wall</button>
+            <button class="tool-btn" data-tool="erase">Erase</button>
+            <button class="tool-btn" data-tool="start">Start</button>
+            <button class="tool-btn" data-tool="finish">Finish</button>
+          </div>
+        </div>
+        <div class="tool-group">
+          <label>MAZE</label>
+          <button id="randomMaze" class="secondary-btn">Generate Random Walls</button>
+        </div>
+      </section>
+
+      <section class="board-panel panel">
+        <div class="board-heading">
+          <div>
+            <h3>Visualization Grid</h3>
+            <p>Choose a tool, then click or drag across the grid.</p>
+          </div>
+          <div class="board-actions">
+            <button id="clearWalls" class="secondary-btn">Clear Walls</button>
+            <button id="clearBoard" class="secondary-btn">Reset Board</button>
+          </div>
+        </div>
+        <div class="grid-wrap">
+          <div id="grid" class="grid" aria-label="Pathfinding grid"></div>
+        </div>
+        <div class="legend">
+          <span><i class="start-color"></i>Start</span>
+          <span><i class="finish-color"></i>Destination</span>
+          <span><i class="wall-color"></i>Wall</span>
+          <span><i class="visited-color"></i>Visited</span>
+          <span><i class="path-color"></i>Shortest path</span>
+        </div>
+      </section>
+
+      <section class="control-panel panel">
+        <div class="run-controls">
+          <button id="startBtn" class="primary-btn">▶ Start Visualization</button>
+          <button id="pauseBtn" class="secondary-btn" disabled>Pause</button>
+          <button id="resetBtn" class="secondary-btn">Reset Search</button>
+        </div>
+        <div class="speed-control">
+          <label for="speed">ANIMATION SPEED</label>
+          <input id="speed" type="range" min="1" max="100" value="55" />
+          <output id="speedValue" for="speed">55</output>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card panel"><span>VISITED NODES</span><strong id="visitedStat">0</strong></div>
+        <div class="stat-card panel"><span>PATH COST</span><strong id="pathStat">—</strong></div>
+        <div class="stat-card panel"><span>COMPUTE TIME</span><strong id="timeStat">0 ms</strong></div>
+        <div class="stat-card panel"><span>ALGORITHM</span><strong id="algorithmStat">DIJKSTRA</strong></div>
+      </section>
+
+      <section class="explanation panel">
+        <span class="eyebrow">ALGORITHM INSIGHT</span>
+        <h3 id="explanationTitle">Dijkstra's Algorithm</h3>
+        <p id="explanationText">Dijkstra explores nodes in order of their known distance from the start. With non-negative edge weights, it finds an optimal path.</p>
+        <p id="resultMessage" class="result-message" aria-live="polite">Ready. Draw walls or start a search.</p>
+      </section>
+
+      <footer>PATHFINDER · BUILT FOR ALGORITHM EXPLORATION</footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
